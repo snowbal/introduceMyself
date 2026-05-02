@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Language Selection</title>
+
+  <script>
+    // 初回アクセス時のみ自動リダイレクト
+    (function() {
+      const selected = localStorage.getItem('lang-selected');
+
+      // すでに手動選択してたらリダイレクトしない
+      if (!selected) {
+        const lang = navigator.language || navigator.userLanguage;
+
+        if (lang.startsWith('ja')) {
+          location.href = './ja/index.html';
+        } else {
+          location.href = './en/index.html';
+        }
+      }
+    })();
+  </script>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      margin-top: 100px;
+    }
+    a {
+      display: block;
+      margin: 20px;
+      font-size: 24px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Select Language / 言語を選択</h1>
+
+  <a href="./ja/index.html" onclick="selectLang('ja')">🇯🇵 日本語版</a>
+  <a href="./en/index.html" onclick="selectLang('en')">🇺🇸 English Version</a>
+
+  <script>
+    function selectLang(lang) {
+      localStorage.setItem('lang-selected', lang);
+    }
+  </script>
+
+</body>
+</html>
